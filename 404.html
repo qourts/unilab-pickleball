@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061638">
+<meta name="robots" content="noindex">
+<title>Page not found · UNILAB Player Guide</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#040E26;color:#F3F6FF;
+    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center}
+  .card{max-width:420px}
+  .code{font:italic 900 72px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#FFDC24;margin:0}
+  h1{font:italic 900 24px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-transform:uppercase;margin:12px 0 8px}
+  p{color:#A8B6D8;margin:0 0 24px}
+  a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#FFDC24;color:#1A1400;font-weight:700;text-decoration:none}
+  a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Out of bounds</h1>
+    <p>That page doesn’t exist. Everything you need for match day is in the player guide.</p>
+    <a id="home" href="/">Open the Player Guide</a>
+  </main>
+  <script>
+    // GitHub Pages project sites live under /<repo>/; send players to that folder, not the domain root.
+    (function () {
+      var first = location.pathname.split('/')[1];
+      if (/\.github\.io$/.test(location.hostname) && first) document.getElementById('home').href = '/' + first + '/';
+    })();
+  </script>
+</body>
+</html>
